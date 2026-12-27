@@ -1,6 +1,6 @@
 # Base64URL Codec
 
-Encode binary input as URL-safe Base64 or decode Base64URL back to its original bytes. Padding is omitted by default and can be retained with `--padding`. The decoder accepts URL-safe and standard Base64 alphabets, with optional correct padding. Input and output may be file paths or `-` for standard streams.
+Encode binary input as URL-safe Base64 or decode Base64URL back to its original bytes. Padding is omitted by default and can be retained with `--padding`. The decoder accepts either the URL-safe or standard Base64 alphabet, with optional correct padding; a token cannot mix their distinct symbols. Input and output may be file paths or `-` for standard streams.
 
 ## Requirements
 
