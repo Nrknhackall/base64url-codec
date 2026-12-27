@@ -23,6 +23,10 @@ def decode(token: bytes) -> bytes:
         raise ValueError("encoded input must contain ASCII Base64 characters only") from exc
     if any(char.isspace() for char in text):
         raise ValueError("whitespace is not allowed in encoded input")
+    has_standard_symbols = any(char in "+/" for char in text)
+    has_url_symbols = any(char in "-_" for char in text)
+    if has_standard_symbols and has_url_symbols:
+        raise ValueError("standard Base64 and Base64URL alphabets cannot be mixed")
     unpadded = text.rstrip("=")
     supplied_padding = len(text) - len(unpadded)
     if supplied_padding > 2 or "=" in unpadded:

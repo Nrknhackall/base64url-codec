@@ -22,6 +22,11 @@ class CodecTests(unittest.TestCase):
     def test_decode_standard_alphabet(self):
         self.assertEqual(decode(b"+/8="), b"\xfb\xff")
 
+    def test_reject_mixed_alphabets(self):
+        for token in (b"-/8", b"+_8"):
+            with self.subTest(token=token), self.assertRaisesRegex(ValueError, "cannot be mixed"):
+                decode(token)
+
     def test_round_trip_binary(self):
         sample = bytes(range(256))
         self.assertEqual(decode(encode(sample)), sample)
